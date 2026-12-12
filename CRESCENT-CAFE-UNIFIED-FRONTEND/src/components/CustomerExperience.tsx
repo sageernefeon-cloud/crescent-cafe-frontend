@@ -25,6 +25,7 @@ import { MenuSkeleton, RowSkeleton, useDelayedFlag } from "@/components/ui/Skele
 import { estimateEta, travelMinutesFrom } from "@/lib/eta";
 import { SafeImage } from "@/components/ui/SafeImage";
 import type { MenuCategory, MenuItem, OrderSummary } from "@/lib/types";
+import { readMenuCache, writeMenuCache } from "@/lib/menu-cache";
 
 export function CustomerExperience({ view }: { view: "home" | "menu" | "cart" | "orders" | "offers" | "profile" }) {
   const { lines, count, estimatedTotal, add, setQuantity, remove } = useCart();
@@ -47,9 +48,16 @@ export function CustomerExperience({ view }: { view: "home" | "menu" | "cart" | 
   const [loadError, setLoadError] = useState("");
 
   const reloadMenu = async () => {
-    setLoading(true); setApiError("");
-    try { const result = await api<{ categories: MenuCategory[] }>("/menu"); setCategories(result.categories || []); }
-    catch (e) { setApiError(messageOf(e)); }
+    // Show the last menu we saw straight away (no skeleton, no waiting), then replace it with the fresh one.
+    const remembered = readMenuCache();
+    if (remembered) { setCategories(remembered); setLoading(false); } else { setLoading(true); }
+    setApiError("");
+    try {
+      const result = await api<{ categories: MenuCategory[] }>("/menu");
+      const fresh = result.categories || [];
+      setCategories(fresh); writeMenuCache(fresh);
+    }
+    catch (e) { if (!remembered) setApiError(messageOf(e)); }   // with a remembered menu on screen, a failed refresh is not worth an error banner
     finally { setLoading(false); }
   };
   useEffect(() => { void reloadMenu(); api<Record<string, unknown>>("/settings/public").then(setSettings).catch(() => setSettings(null)); }, []);

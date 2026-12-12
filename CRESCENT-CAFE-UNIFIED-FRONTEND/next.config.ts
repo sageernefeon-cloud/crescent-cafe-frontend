@@ -38,11 +38,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Bundled /assets images use the optimizer. Remote (uploaded) images are rendered unoptimized by SafeImage,
   // so no wildcard remotePatterns are needed and the server is never an open image proxy.
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 60 * 60 * 24 * 30 },
   // Lets the dev server be opened through Cloudflare quick tunnels (e.g. from a phone or the Android app). No effect in production builds.
   allowedDevOrigins: ["*.trycloudflare.com"],
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Bundled logos, banners and category photos rarely change: let the phone keep them for a week.
+      { source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
+    ];
   },
 };
 
