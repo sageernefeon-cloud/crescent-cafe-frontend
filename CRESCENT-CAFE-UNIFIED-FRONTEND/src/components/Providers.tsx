@@ -8,3 +8,13 @@ import { DialogProvider } from "@/lib/dialogs";
 export function Providers({ children }: { children: React.ReactNode }) {
   return <AuthProvider><CartProvider><DialogProvider><RealtimeBridge />{children}</DialogProvider></CartProvider></AuthProvider>;
 }
+
+// Inside the Android app, open WhatsApp and Google Maps links without a new tab.
+if (typeof window !== "undefined" && navigator.userAgent.includes("CrescentCafeApp")) {
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest?.('a[target="_blank"]');
+    if (!link) return;
+    const host = new URL((link as HTMLAnchorElement).href).hostname;
+    if (host === "wa.me" || host === "www.google.com") link.removeAttribute("target");
+  }, true);
+}
