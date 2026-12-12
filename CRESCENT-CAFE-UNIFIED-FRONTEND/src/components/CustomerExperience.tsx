@@ -1,4 +1,5 @@
 "use client";
+import { CafeContact, PoweredBy } from "@/components/Contact";
 import { ASSETS } from "@/lib/assets";
 import { SessionsPanel } from "@/components/SessionsPanel";
 import { AddressBook } from "@/components/AddressBook";
@@ -167,8 +168,10 @@ export function CustomerExperience({ view }: { view: "home" | "menu" | "cart" | 
           <details className="panel fold"><summary>Saved addresses</summary><AddressBook /></details>
           <details className="panel fold"><summary>Notifications</summary><div className="portal-list"><Link className="outline-button" href="/notifications">Open notification centre</Link><PushSetupButton /><PromoToggle /></div></details>
           <details className="panel fold"><summary>Security and devices</summary><SessionsPanel /></details>
+          <CafeContact />
           <Link className="outline-button" href="/support">Help and support</Link>
           <button className="outline-button" onClick={() => void logout()}>Sign out</button>
+          <PoweredBy />
         </div> : loadError ? <div className="error-box" role="alert">We could not load your profile. Please try again.</div> : <RowSkeleton rows={3} />}
       </>}
     </div>

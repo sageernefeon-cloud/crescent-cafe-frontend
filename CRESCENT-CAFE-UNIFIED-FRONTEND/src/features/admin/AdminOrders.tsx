@@ -1,4 +1,6 @@
 "use client";
+import { isoDate } from "@/lib/format";
+import { ContactButtons } from "@/components/Contact";
 import { useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { api, messageOf } from "@/lib/api";
@@ -23,7 +25,11 @@ function matches(filter: FilterId, status: string) {
 }
 
 export function AdminOrders() {
-  const page = usePage<Paginated<AdminOrder>>("/admin/orders?limit=70");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const dates = `${from ? `&date_from=${from}` : ""}${to ? `&date_to=${to}` : ""}`;
+  const page = usePage<Paginated<AdminOrder>>(`/admin/orders?limit=100${dates}`);
+  const presets = [["All dates", "", ""], ["Today", isoDate(0), isoDate(0)], ["Yesterday", isoDate(-1), isoDate(-1)], ["2 days ago", isoDate(-2), isoDate(-2)], ["Last 7 days", isoDate(-6), isoDate(0)]];
   const dialogs = useDialogs();
   const { act } = page;
   const [filter, setFilter] = useState<FilterId>("all");
@@ -57,7 +63,7 @@ export function AdminOrders() {
 
   const columns: Array<Column<AdminOrder>> = [
     { header: "Order", cell: (o) => <><button className="text-link" onClick={() => setOpenId(o.id)} aria-label={`Open order ${o.order_number}`}><b>{o.order_number}</b></button><br /><small className="muted">{formatDate(o.created_at)}</small></> },
-    { header: "Customer", cell: (o) => <>{o.customer_name || "Walk-in"}<br /><small>{o.customer_phone}</small></> },
+    { header: "Customer", cell: (o) => <>{o.customer_name || "Walk-in"}<br /><small>{o.customer_phone}</small><br /><ContactButtons phone={o.customer_phone} message={`Hi, this is Crescent Cafe about your order ${o.order_number}.`} /></> },
     { header: "Type", cell: (o) => <span className="capitalize">{humanize(o.order_type)}</span> },
     { header: "Total", cell: (o) => money(o.total_paise) },
     { header: "Payment", cell: (o) => <StatusPill value={o.payment_status} /> },
@@ -85,6 +91,13 @@ export function AdminOrders() {
           {FILTERS.map(([id, label]) => <button key={id} className={`chip ${filter === id ? "active" : ""}`} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}{id !== "all" && <span className="chip-count">{orders.filter((o) => matches(id, o.status)).length}</span>}</button>)}
         </div>
         <input className="input filter-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search order, name or phone" aria-label="Search orders" />
+      </div>
+      <div className="filter-row">
+        <div className="chip-group" role="group" aria-label="Filter orders by date">
+          {presets.map(([label, f, t]) => <button key={label} className={`chip ${from === f && to === t ? "active" : ""}`} aria-pressed={from === f && to === t} onClick={() => { setFrom(f); setTo(t); }}>{label}</button>)}
+        </div>
+        <label>From <input className="input" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} /></label>
+        <label>To <input className="input" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} /></label>
       </div>
       {rows.length === 0 ? <EmptyState title={orders.length ? "No orders match this filter" : "No orders yet"}>New orders appear here instantly.</EmptyState> : <DataTable caption="Orders" columns={columns} rows={rows} rowKey={(o) => o.id} />}
       <p className="muted small-note">New orders that need a decision are shown first. Delivery orders are completed by the rider.</p>

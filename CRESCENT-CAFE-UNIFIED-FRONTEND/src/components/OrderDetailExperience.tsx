@@ -1,7 +1,8 @@
 "use client";
+import { CafeContact, ContactButtons } from "@/components/Contact";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AlertTriangle, ArrowDownToLine, ArrowLeft, Check, CreditCard, KeyRound, MapPin, MessageCircle, Phone, RefreshCw } from "lucide-react";
+import { AlertTriangle, ArrowDownToLine, ArrowLeft, Check, CreditCard, KeyRound, MapPin, MessageCircle, RefreshCw } from "lucide-react";
 import { useParams } from "next/navigation";
 import { session } from "@/lib/session";
 import { useDialogs } from "@/lib/dialogs";
@@ -112,7 +113,9 @@ export function OrderDetailExperience() {
       </>}
     </section>}
 
-    {order.delivery?.rider && <section className="panel rider-card"><div><small className="muted">Your rider</small><b>{order.delivery.rider.name}</b></div><div className="action-row"><a className="small-button" href={`tel:${order.delivery.rider.phone}`}><Phone size={14} /> Call</a><a className="small-button" target="_blank" rel="noreferrer" href={`https://wa.me/${order.delivery.rider.phone.replace(/\D/g, "")}`}><MessageCircle size={14} /> WhatsApp</a></div>
+    <CafeContact />
+
+    {order.delivery?.rider && <section className="panel rider-card"><div><small className="muted">Your rider</small><b>{order.delivery.rider.name}</b></div><ContactButtons phone={order.delivery.rider.phone} />
       {tracking?.tracking_active && tracking.location && <a className="text-link" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${tracking.location.latitude},${tracking.location.longitude}`}><MapPin size={14} /> See rider on map{tracking.stale ? " (location may be old)" : ""}</a>}
     </section>}
 

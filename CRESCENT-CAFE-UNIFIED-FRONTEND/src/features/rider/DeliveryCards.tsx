@@ -1,4 +1,5 @@
 "use client";
+import { ContactButtons } from "@/components/Contact";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { moneyExact } from "@/lib/format";
@@ -66,8 +67,7 @@ export function DeliveryCards({ assignments, run, busy }: { assignments: Assignm
             </div>
             <div className="big-actions">
               {(pin || addressText) && <a className="small-button big" target="_blank" rel="noreferrer" href={pin ? directionsLink(pin) : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addressText)}`}>Navigate</a>}
-              {phone && <a className="small-button big" href={`tel:${phone}`}>Call</a>}
-              {phone && <a className="small-button big" target="_blank" rel="noreferrer" href={`https://wa.me/${phone.replace(/\D/g, "")}`}>WhatsApp</a>}
+              <ContactButtons phone={phone} />
             </div>
             {atDoor && <CollectPayment assignmentId={a.assignment_id} onPaid={paidDone} />}
             {a.status === "offered" && <div className="big-actions"><button className="small-button primary big" disabled={busy} onClick={() => void post(a.assignment_id, "accept", "Delivery accepted.")}>Accept</button><button className="small-button danger big" disabled={busy} onClick={() => void reject(a.assignment_id)}>Reject</button></div>}

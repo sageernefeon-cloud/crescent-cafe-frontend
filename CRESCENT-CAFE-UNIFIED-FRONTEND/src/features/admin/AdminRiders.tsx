@@ -1,4 +1,5 @@
 "use client";
+import { ContactButtons } from "@/components/Contact";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { cleanPhone, formatDate, humanize, money } from "@/lib/format";
@@ -36,7 +37,7 @@ export function AdminRiders() {
 
   const columns: Array<Column<AdminRider>> = [
     { header: "Rider", cell: (r) => <b>{r.name}</b> },
-    { header: "Phone", cell: (r) => r.phone },
+    { header: "Phone", cell: (r) => <>{r.phone}<br /><ContactButtons phone={r.phone} /></> },
     { header: "Vehicle", cell: (r) => r.vehicle_info || "—" },
     { header: "Account", cell: (r) => <StatusPill value={r.is_active ? "active" : "inactive"} /> },
     { header: "Duty", cell: (r) => <StatusPill value={r.is_available ? "available" : "off duty"} /> },

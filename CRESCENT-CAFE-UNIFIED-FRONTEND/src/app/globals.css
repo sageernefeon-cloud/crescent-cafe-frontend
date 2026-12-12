@@ -718,3 +718,14 @@ button, a, summary, .chip, .add-button { touch-action:manipulation; }
   .brandname strong { font-size:20px; }
   .brandname em { font-size:17px; }
 }
+.contact-buttons { display:inline-flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+.contact-buttons a { display:inline-flex; align-items:center; gap:6px; min-height:40px; }
+.contact-wa { background:#0f7a43; border-color:#0f7a43; color:#fff; }
+.powered-by { display:flex; justify-content:center; align-items:center; gap:8px; color:var(--muted); margin:16px 0; }
+.powered-by img { border-radius:6px; }
+/* micro-interactions */
+.contact-buttons a,.chip,.icon-button { transition:transform 120ms ease, filter 120ms ease, background-color 120ms ease; }
+.contact-buttons a:active,.chip:active,.icon-button:active { transform:scale(.96); }
+@media (hover:hover) { .contact-buttons a:hover { transform:translateY(-1px); filter:brightness(1.08); } }
+a:focus-visible,button:focus-visible { outline:3px solid var(--gold-deep); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .contact-buttons a,.chip,.icon-button { transition:none; transform:none !important; } }

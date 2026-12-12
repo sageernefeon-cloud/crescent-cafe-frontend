@@ -1,4 +1,5 @@
 "use client";
+import { ContactButtons } from "@/components/Contact";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { formatDate, money } from "@/lib/format";
@@ -24,7 +25,7 @@ export function AdminCustomers() {
 
   const columns: Array<Column<CustomerRow>> = [
     { header: "Customer", cell: (c) => <button className="text-link" onClick={() => setOpenId(c.id)}><b>{c.name}</b></button> },
-    { header: "Contact", cell: (c) => <>{c.phone || "No phone"}<br /><small className="muted">{c.email || "No e-mail"}</small></> },
+    { header: "Contact", cell: (c) => <>{c.phone || "No phone"}<br /><small className="muted">{c.email || "No e-mail"}</small><br /><ContactButtons phone={c.phone} /></> },
     { header: "Orders", cell: (c) => c.orders_count },
     { header: "Spent", cell: (c) => money(c.total_spent_paise) },
     { header: "Last order", cell: (c) => formatDate(c.last_order_at) },

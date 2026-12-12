@@ -1,4 +1,5 @@
 "use client";
+import { ContactButtons } from "@/components/Contact";
 import { api } from "@/lib/api";
 import { formatDate, humanize, money } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
@@ -45,6 +46,8 @@ export function AdminOrderDetail({ id, onClose, onChanged }: { id: string; onClo
           ...(o.rejection_reason ? [["Rejected because", o.rejection_reason] as [string, string]] : []),
           ...(o.cancellation_reason ? [["Cancelled because", o.cancellation_reason] as [string, string]] : []),
         ]} />
+        {o.customer_phone && <div className="action-row"><b>Customer</b> <ContactButtons phone={o.customer_phone} message={`Hi, this is Crescent Cafe about your order ${o.order_number}.`} /></div>}
+        {o.delivery?.rider && <div className="action-row"><b>Rider</b> <ContactButtons phone={o.delivery.rider.phone} /></div>}
         <div className="action-row" style={{ margin: "12px 0" }}>
           {o.status === "ready" && o.order_type !== "delivery" && <button className="small-button primary" disabled={act.busy} onClick={() => void complete()}>Mark served / collected</button>}
           {o.status === "out_for_delivery" && <button className="small-button" disabled={act.busy} onClick={() => void resendOtp()}>Resend delivery OTP</button>}
