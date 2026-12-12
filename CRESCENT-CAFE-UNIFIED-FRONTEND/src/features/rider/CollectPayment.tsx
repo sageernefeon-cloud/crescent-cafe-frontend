@@ -17,6 +17,7 @@ export function CollectPayment({ assignmentId, onPaid }: { assignmentId: string;
   const [qr, setQr] = useState<CollectQr | null>(null);
   const [cashInput, setCashInput] = useState("");
   const [cashResult, setCashResult] = useState<CollectCashResult | null>(null);
+  const [scanner, setScanner] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const s = status.data;
@@ -58,6 +59,10 @@ export function CollectPayment({ assignmentId, onPaid }: { assignmentId: string;
     const result = await api<CollectCashResult>(`/deliveries/${assignmentId}/collect/cash`, { method: "POST", body: JSON.stringify({ amount_received_paise: tendered }) });
     setCashResult(result); reload();
   });
+  const recordScanner = () => guarded(async () => {
+    await api(`/deliveries/${assignmentId}/collect/cash`, { method: "POST", body: JSON.stringify({ amount_received_paise: due, via: "cafe_qr" }) });
+    reload();
+  });
   const showQr = () => guarded(async () => { setQr(await api<CollectQr>(`/deliveries/${assignmentId}/collect/upi-qr`, { method: "POST" })); reload(); });
 
   return (
@@ -77,7 +82,22 @@ export function CollectPayment({ assignmentId, onPaid }: { assignmentId: string;
         </div>
       )}
 
-      {openQr ? (
+      {isCash && !scanner && <button className="small-button" onClick={() => setScanner(true)}>Show cafe scanner</button>}
+      {isCash && scanner && (
+        <div className="notice" style={{ textAlign: "center" }}>
+          <b>Ask the customer to pay {moneyExact(due)}</b>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/cafe-phonepe-qr.png" alt="Cafe PhonePe QR code" width={300} height={300} style={{ display: "block", margin: "10px auto", maxWidth: "100%", height: "auto" }} />
+          <p style={{ margin: "0 0 8px", fontSize: 13 }}>MOHAMMED ISMAIL M G F MOHAMMED SHAFIULLA</p>
+          <p className="muted" style={{ fontSize: 13 }}>Tap the button only after you see “Payment successful” on the customer’s phone.</p>
+          <div className="action-row" style={{ justifyContent: "center" }}>
+            <button className="small-button primary" disabled={busy} onClick={() => void recordScanner()}>{busy ? "Saving…" : "Customer paid by scanner"}</button>
+            <button className="small-button" onClick={() => setScanner(false)}>Hide</button>
+          </div>
+        </div>
+      )}
+
+      {isCash && !openQr ? null : openQr ? (
         <div className="notice" style={{ textAlign: "center" }}>
           <b>Ask the customer to scan with any UPI app</b>
           {openQr.qr_image_url
@@ -90,7 +110,7 @@ export function CollectPayment({ assignmentId, onPaid }: { assignmentId: string;
           <button className="small-button" disabled={busy} onClick={() => void showQr()}>Refresh QR</button>
         </div>
       ) : (
-        <button className="small-button" disabled={busy} onClick={() => void showQr()}>{isCash ? "Customer wants to pay by UPI instead" : "Show UPI payment QR"}</button>
+        <button className="small-button" disabled={busy} onClick={() => void showQr()}>Show UPI payment QR</button>
       )}
       {!isCash && !openQr && <Notice>This order is waiting for online payment. Show the QR so the customer can pay at the door.</Notice>}
     </div>
