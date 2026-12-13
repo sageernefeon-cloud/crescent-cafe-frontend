@@ -18,3 +18,21 @@ if (typeof window !== "undefined" && navigator.userAgent.includes("CrescentCafeA
     if (host === "wa.me" || host === "www.google.com") link.removeAttribute("target");
   }, true);
 }
+
+// Admin and rider: ripple and a short vibration on every tap.
+if (typeof document !== "undefined") {
+  document.addEventListener("click", (event) => {
+    const el = (event.target as Element | null)?.closest?.(".portal-layout :is(button,a.small-button,.mobile-portal-nav a,.more-grid a)") as HTMLElement | null;
+    if (!el || el.matches(":disabled, .icon-button") || getComputedStyle(el).position === "static") return;
+    navigator.vibrate?.(8);
+    const box = el.getBoundingClientRect();
+    const size = Math.max(box.width, box.height) * 2;
+    const ink = document.createElement("span");
+    ink.className = "tap-ink";
+    ink.style.width = ink.style.height = `${size}px`;
+    ink.style.left = `${(event.clientX || box.left + box.width / 2) - box.left - size / 2}px`;
+    ink.style.top = `${(event.clientY || box.top + box.height / 2) - box.top - size / 2}px`;
+    el.appendChild(ink);
+    setTimeout(() => ink.remove(), 550);
+  }, true);
+}
