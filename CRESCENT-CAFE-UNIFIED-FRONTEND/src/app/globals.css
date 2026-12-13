@@ -805,3 +805,14 @@ html.in-app .portal-top .action-row { display:none; }
 }
 @keyframes pro-sheet { from { transform:translateY(40px); opacity:0; } }
 @media (prefers-reduced-motion:reduce) { body * { animation:none !important; transition:none !important; } }
+
+/* PRO-FIX: problems seen in the screen recording */
+body .food-card h3 { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; min-height:2.6em; }
+@media (max-width:900px) {
+  body .table-wrap td:has(.contact-buttons) { display:block; text-align:left; }
+  body .table-wrap td:has(.contact-buttons)::before { display:block; margin-bottom:4px; }
+  body .table-wrap td .contact-buttons { display:flex; gap:8px; margin-top:8px; }
+  body .table-wrap td .contact-buttons > * { flex:1; }
+  .portal-main .big-actions > a, .portal-main .big-actions > .contact-buttons { flex:1 1 100%; }
+  .portal-main .big-actions .contact-buttons > * { flex:1; }
+}
