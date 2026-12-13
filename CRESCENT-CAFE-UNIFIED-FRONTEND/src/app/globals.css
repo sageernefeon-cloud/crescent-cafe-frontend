@@ -828,3 +828,10 @@ body .chat-grid .action-row > button { flex:0 0 auto; }
 body .chat-compose-row input { flex:1 1 0; width:auto; min-width:0; }
 body .chat-compose-row button { flex:0 0 auto; }
 @media (max-width:900px) { body .chat-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* CONTACT-FIX: two equal buttons on their own line, never wider than the card */
+html body span.contact-buttons.contact-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; flex:1 1 100%; width:100%; max-width:360px; min-width:0; margin:4px 0 0; }
+html body span.contact-buttons.contact-buttons > a { width:100%; min-width:0; min-height:40px; margin:0; padding:8px; box-sizing:border-box; white-space:nowrap; }
+html body .contact-buttons svg { flex:none; width:16px; height:16px; }
+html body .action-row:has(> .contact-buttons) > b { flex:1 1 100%; text-align:left; }
+html body .rider-card { flex-direction:column; align-items:stretch; }
