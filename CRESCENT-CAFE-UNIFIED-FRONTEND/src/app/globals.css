@@ -816,3 +816,15 @@ body .food-card h3 { white-space:normal; display:-webkit-box; -webkit-line-clamp
   .portal-main .big-actions > a, .portal-main .big-actions > .contact-buttons { flex:1 1 100%; }
   .portal-main .big-actions .contact-buttons > * { flex:1; }
 }
+
+/* CHAT-FIX: conversations, header buttons and Send stay inside their cards */
+body .chat-grid > * { min-width:0; }
+body .chat-list .chat-item { display:grid; grid-template-columns:minmax(0,1fr) auto; justify-content:stretch; justify-items:start; align-items:center; width:100%; min-width:0; text-align:left; overflow-wrap:anywhere; }
+body .chat-list .chat-item small { grid-column:1 / -1; }
+body .chat-grid .portal-card-title { flex-wrap:wrap; gap:8px; }
+body .chat-grid .portal-card-title :is(h2,h3) { min-width:0; overflow-wrap:anywhere; }
+body .chat-grid .action-row { display:flex; flex-wrap:wrap; width:auto; }
+body .chat-grid .action-row > button { flex:0 0 auto; }
+body .chat-compose-row input { flex:1 1 0; width:auto; min-width:0; }
+body .chat-compose-row button { flex:0 0 auto; }
+@media (max-width:900px) { body .chat-grid { grid-template-columns:minmax(0,1fr); } }
