@@ -36,3 +36,23 @@ if (typeof document !== "undefined") {
     setTimeout(() => ink.remove(), 550);
   }, true);
 }
+
+// CUSTOMER-TAP: ripple and a short vibration on customer screens.
+if (typeof document !== "undefined") {
+  document.addEventListener("click", (event) => {
+    if (document.querySelector(".portal-layout")) return;
+    const el = (event.target as Element | null)?.closest?.(".gold-button, .outline-button, .small-button, .chip, .add-button") as HTMLElement | null;
+    if (!el || el.matches(":disabled")) return;
+    navigator.vibrate?.(8);
+    if (getComputedStyle(el).position === "static") return;
+    const box = el.getBoundingClientRect();
+    const size = Math.max(box.width, box.height) * 2;
+    const ink = document.createElement("span");
+    ink.className = "tap-ink";
+    ink.style.width = ink.style.height = `${size}px`;
+    ink.style.left = `${(event.clientX || box.left + box.width / 2) - box.left - size / 2}px`;
+    ink.style.top = `${(event.clientY || box.top + box.height / 2) - box.top - size / 2}px`;
+    el.appendChild(ink);
+    setTimeout(() => ink.remove(), 550);
+  }, true);
+}
