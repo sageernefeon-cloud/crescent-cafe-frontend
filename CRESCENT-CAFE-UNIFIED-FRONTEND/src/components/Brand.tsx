@@ -30,7 +30,7 @@ export function BrandHeader() {
   return <header className="brandbar">
     <HeaderMenu />
     <Link href="/" className="brandmark" aria-label="Crescent Cafe home">
-      <SafeImage src={ASSETS.logo} alt="Crescent Cafe chef moon logo" width={78} height={81} priority />
+      <SafeImage src={ASSETS.logo} alt="Crescent Cafe logo" width={78} height={81} priority />
       <span className="brandname"><strong>Crescent</strong><em>Cafe</em><small>CHATS&nbsp; · &nbsp;FAST FOOD&nbsp; · &nbsp;CAFE</small></span>
     </Link>
     {role === "customer"
