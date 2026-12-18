@@ -1,2 +1,3 @@
 import { CustomerExperience } from "@/components/CustomerExperience";
-export default function HomePage() { return <CustomerExperience view="home" />; }
+import { HomeLoginGate } from "@/components/HomeLoginGate";
+export default function HomePage() { return <HomeLoginGate><CustomerExperience view="home" /></HomeLoginGate>; }
